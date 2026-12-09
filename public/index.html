@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Si1-xGex Simulation - Master Thesis Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- المكتبات الخارجية -->
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body class="initial-view" id="bodyPage">
+    <!-- الشريط العلوي -->
+    <header class="top-nav">
+        <div class="logo">Plateforme de Simulation des Alliages Si<sub>1-x</sub>Ge<sub>x</sub></div>
+        <div class="var-picker">
+            <span>Choisir le Paramètre :</span>
+            <select id="currentVar">
+                <option value="c11">Constant Élastique C11</option>
+                <option value="c12">Constant Élastique C12</option>
+                <option value="c44">Constant Élastique C44</option>
+                <option value="B">Module de Compression (B)</option>
+                <option value="G">Module de Cisaillement (G)</option>
+                <option value="E">Module de Young (E)</option>
+                <option value="rho">Densité (ρ)</option>
+                <option value="VL">Vitesse Longitudinale (VL)</option>
+                <option value="VT">Vitesse Transversale (VT)</option>
+                <option value="VR">Vitesse de Rayleigh (VR)</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- لوحة التحكم المركزية -->
+    <section class="control-center" id="mainControls">
+        <div class="grid-inputs">
+            <!-- كرت الحرارة -->
+            <div class="card soft-blue-card">
+                <h3>Étude Thermique (T)</h3>
+                <div class="triplet"><label>X-Axis (T):</label>
+                    <input type="number" id="tMin" value="300"> <input type="number" id="tMax" value="800"> <input type="number" id="tStep" value="100">
+                </div>
+                <div class="triplet mt-10"><label>Y-Axis Scale:</label>
+                    <input type="number" id="yTMin" value="50" placeholder="Min"> <input type="number" id="yTMax" value="200" placeholder="Max">
+                </div>
+            </div>
+
+            <!-- كرت الضغط -->
+            <div class="card soft-blue-card">
+                <h3>Étude Barométrique (P)</h3>
+                <div class="triplet"><label>X-Axis (P):</label>
+                    <input type="number" id="pMin" value="0"> <input type="number" id="pMax" value="10"> <input type="number" id="pStep" value="2">
+                </div>
+                <div class="triplet mt-10"><label>Y-Axis Scale:</label>
+                    <input type="number" id="yPMin" value="50" placeholder="Min"> <input type="number" id="yPMax" value="250" placeholder="Max">
+                </div>
+            </div>
+
+            <!-- كرت الكسر المولي x والوحدات -->
+            <div class="card soft-blue-card">
+                <h3>Composition (x) & Unités</h3>
+                <div class="triplet"><label>Range (x):</label>
+                    <input type="number" id="xMin" value="0" step="0.01"> <input type="number" id="xMax" value="1" step="0.01"> <input type="number" id="xStep" value="0.25" step="0.01">
+                </div>
+                <div class="units-flex mt-10">
+                    <div class="field"><label>ρ Unit</label><select id="unitRho"><option value="kg/m3">kg/m³</option><option value="g/cm3">g/cm³</option></select></div>
+                    <div class="field"><label>Autres Units</label><select id="unitOthers"><option value="GPa_ms">GPa / m/s</option><option value="Pa_cms">Pa / cm/s</option></select></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-actions">
+            <button id="lancerBtn">Lancer l'expérience</button>
+            <button id="pdfBtn">Générer Rapport PDF</button>
+        </div>
+    </section>
+
+    <!-- منطقة النتائج -->
+    <main id="resultsContainer" class="hidden">
+        <div class="result-block">
+            <h2 class="section-title">1. Étude Thermique (f(T) à Pression constante)</h2>
+            <div id="tableTemp" class="table-box"></div>
+            <div id="plotTemp" class="plot-box"></div>
+        </div>
+
+        <div class="result-block">
+            <h2 class="section-title">2. Étude Barométrique (f(P) à Température constante)</h2>
+            <div id="tablePress" class="table-box"></div>
+            <div id="plotPress" class="plot-box"></div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
