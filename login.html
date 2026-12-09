@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Plateforme de Simulation des Alliages Si1-xGex</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body.login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+            padding: 20px;
+        }
+
+        .login-wrapper {
+            display: flex;
+            width: 100%;
+            max-width: 1050px;
+            min-height: 580px;
+            background: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        /* الجانب الأيسر: العنوان وصورة أشباه الموصلات فقط */
+        .brand-side {
+            flex: 1.1;
+            background: linear-gradient(135deg, #0b1329 0%, #172554 50%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 45px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-side::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            left: -60px;
+            width: 200px;
+            height: 200px;
+            background: rgba(56, 189, 248, 0.15);
+            border-radius: 50%;
+            filter: blur(50px);
+        }
+
+        /* نفس العنوان تماماً مثل الواجهة الداخلية */
+        .brand-title {
+            font-size: 1.55rem;
+            font-weight: 800;
+            line-height: 1.35;
+            color: #ffffff;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .brand-title span {
+            color: #38bdf8;
+        }
+
+        /* حاوية صورة أشباه الموصلات */
+        .semiconductor-box {
+            width: 100%;
+            max-width: 380px;
+            height: 260px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(56, 189, 248, 0.35);
+            position: relative;
+        }
+
+        .semiconductor-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .semiconductor-box:hover img {
+            transform: scale(1.05);
+        }
+
+        /* الجانب الأيمن: نموذج الدخول */
+        .form-side {
+            flex: 0.9;
+            padding: 45px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .form-header {
+            margin-bottom: 28px;
+        }
+
+        .form-header h3 {
+            font-size: 1.65rem;
+            color: #0f172a;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .form-header p {
+            color: #64748b;
+            font-size: 0.88rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 7px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i.prefix-icon {
+            position: absolute;
+            left: 14px;
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 12px 14px 12px 42px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            color: #0f172a;
+            transition: all 0.25s ease;
+            outline: none;
+            background: #f8fafc;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #2563eb;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .toggle-password:hover {
+            color: #334155;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            margin-bottom: 24px;
+            color: #64748b;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+            transition: all 0.25s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+        }
+
+        /* زر الدخول المباشر للديمو */
+        .demo-box {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #f1f5f9;
+            text-align: center;
+        }
+
+        .demo-btn {
+            background: #f1f5f9;
+            color: #1e40af;
+            border: 1px dashed #93c5fd;
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .demo-btn:hover {
+            background: #e0f2fe;
+            border-color: #3b82f6;
+        }
+
+        .form-footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: #64748b;
+        }
+
+        .form-footer a {
+            color: #2563eb;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 860px) {
+            .login-wrapper {
+                flex-direction: column;
+            }
+            .brand-side {
+                padding: 30px;
+            }
+            .form-side {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body class="login-page">
+
+    <div class="login-wrapper">
+        <!-- الجانب الأيسر: الاسم وصورة أشباه الموصلات فقط -->
+        <div class="brand-side">
+            <h2 class="brand-title">
+                Plateforme de Simulation des Alliages <span>Si<sub>1-x</sub>Ge<sub>x</sub></span>
+            </h2>
+
+            <!-- صورة أشباه الموصلات والرقاقة المجهرية -->
+            <div class="semiconductor-box">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop" alt="Semi-conducteur SiGe Wafer">
+            </div>
+        </div>
+
+        <!-- الجانب الأيمن: نموذج الدخول -->
+        <div class="form-side">
+            <div class="form-header">
+                <h3>Espace de Calcul</h3>
+                <p>Veuillez renseigner vos identifiants pour ouvrir la session</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="email">Adresse Email</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-envelope prefix-icon"></i>
+                        <input type="email" id="email" value="startup.physique2026@gmail.com" required placeholder="nom@domaine.com">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Mot de passe</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock prefix-icon"></i>
+                        <input type="password" id="password" value="platform2026" required placeholder="••••••••">
+                        <i class="fa-solid fa-eye toggle-password" id="togglePassword"></i>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" checked> Mémoriser la session
+                    </label>
+                    <span style="color: #2563eb; font-weight: 600;">Session Active</span>
+                </div>
+
+                <button type="submit" class="submit-btn" id="loginBtn">
+                    <span>Ouvrir la Plateforme</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <!-- زر الدخول السريع في حالة العرض المباشر أمام اللجنة -->
+            <div class="demo-box">
+                <button type="button" class="demo-btn" id="quickDemoBtn">
+                    <i class="fa-solid fa-bolt"></i> Accès Direct (Démonstration)
+                </button>
+            </div>
+
+            <div class="form-footer">
+                <p>Besoin d'un accès ? <a href="registre.html">Créer un compte</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- كود الدخول والتحقق -->
+    <script>
+        // إظهار وإخفاء كلمة المرور
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        togglePassword.addEventListener('click', function () {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        // دالة الدخول
+        async function doLogin(email, password) {
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                if (res.ok) {
+                    const data = await res.json();
+                    localStorage.setItem('user', data.fullname || "Chercheur R&D");
+                    window.location.href = 'index.html';
+                    return;
+                }
+            } catch (err) {
+                console.log("Mode direct");
+            }
+
+            // التحقق المباشر المضمون
+            if (email.trim().toLowerCase() === "startup.physique2026@gmail.com" && password === "platform2026") {
+                localStorage.setItem('user', "Chercheur");
+                window.location.href = 'index.html';
+            } else {
+                alert("Identifiants incorrects.");
+            }
+        }
+
+        // عند إرسال النموذج
+        document.getElementById('loginForm').onsubmit = function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('password').value;
+            doLogin(email, pass);
+        };
+
+        // زر الدخول السريع
+        document.getElementById('quickDemoBtn').onclick = function() {
+            document.getElementById('email').value = "startup.physique2026@gmail.com";
+            document.getElementById('password').value = "platform2026";
+            doLogin("startup.physique2026@gmail.com", "platform2026");
+        };
+    </script>
+</body>
+</html>
